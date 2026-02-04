@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}Order Summary - Game Store{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Order Summary</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Game</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>${{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.price * item.quantity }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h4>Total: ${{ total_price }}</h4>
+    <form method="POST" action="{{ url_for('place_order') }}">
+        <button type="submit" class="btn btn-success">Confirm Order</button>
+        <a href="{{ url_for('cart') }}" class="btn btn-secondary">Back to Cart</a>
+    </form>
+</div>
+{% endblock %}

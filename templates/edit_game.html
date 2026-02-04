@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Edit Game - Game Store{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Game</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" name="title" value="{{ game.Title }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" required>{{ game.Description }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" class="form-control" id="price" name="price" step="0.01" value="{{ game.Price }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="genre" class="form-label">Genre</label>
+            <input type="text" class="form-control" id="genre" name="genre" value="{{ game.Genre }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="platform" class="form-label">Platform</label>
+            <input type="text" class="form-control" id="platform" name="platform" value="{{ game.Platform }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="stock_quantity" class="form-label">Stock Quantity</label>
+            <input type="number" class="form-control" id="stock_quantity" name="stock_quantity" value="{{ stock }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Game</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block title %}{{ game.Title }} - Game Store{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Placeholder Image -->
+            <img src="{{ url_for('static', filename='placeholder.jpg') }}" class="img-fluid rounded shadow-sm" alt="Game Image">
+        </div>
+        <div class="col-md-6">
+            <h2>{{ game.Title }}</h2>
+            <p><strong>Genre:</strong> {{ game.Genre }}</p>
+            <p><strong>Price:</strong> Rs {{ game.Price }}</p>
+            <p><strong>Description:</strong> {{ game.Description }}</p>
+
+            <!-- Add to Cart Button -->
+            <form action="{{ url_for('add_to_cart', game_id=game.GameID) }}" method="POST">
+                <button type="submit" class="btn btn-success mt-3">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

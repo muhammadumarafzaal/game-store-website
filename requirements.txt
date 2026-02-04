@@ -1,0 +1,5 @@
+# This file is used to install the required packages for the project.
+# It is recommended to use a virtual environment to avoid conflicts with other projects.
+flask>=3.0.0
+pyodbc>=5.0.0
+werkzeug>=3.0.0
